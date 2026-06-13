@@ -1,0 +1,15 @@
+services:
+  build-spk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/src/r8152
+      - ./output:/output
+      - toolkit-cache:/toolkit
+    environment:
+      - PLATFORM=apollolake
+      - DSM_VERSION=7.1
+
+volumes:
+  toolkit-cache:
